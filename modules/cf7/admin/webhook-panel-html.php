@@ -55,8 +55,8 @@ if ( is_a( $contactform, 'WPCF7_ContactForm' ) ) {
                 </th>
                 <td>
                     <p>
-                        <label for="ctz-zapier-activate">
-                            <input type="checkbox" id="ctz-zapier-activate" name="ctz-zapier-activate" value="1" <?php checked( $activate, "1" ) ?>>
+                        <label for="ctz-webhook-activate">
+                            <input type="checkbox" id="ctz-webhook-activate" name="ctz-webhook-activate" value="1" <?php checked( $activate, "1" ) ?>>
                             <?php _e( 'Send to Webhook', CFTZ_TEXTDOMAIN ) ?>
                         </label>
                     </p>
@@ -70,8 +70,8 @@ if ( is_a( $contactform, 'WPCF7_ContactForm' ) ) {
                 </th>
                 <td>
                     <p>
-                        <label for="ctz-zapier-hook-url">
-                            <input type="url" id="ctz-zapier-hook-url" name="ctz-zapier-hook-url" value="<?php echo $hook_url; ?>" style="width: 100%;">
+                        <label for="ctz-webhook-hook-url">
+                            <input type="url" id="ctz-webhook-hook-url" name="ctz-webhook-hook-url" value="<?php echo $hook_url; ?>" style="width: 100%;">
                         </label>
                     </p>
                     <?php if ( $activate && empty( $hook_url ) ): ?>
@@ -89,8 +89,8 @@ if ( is_a( $contactform, 'WPCF7_ContactForm' ) ) {
                 </th>
                 <td>
                     <p>
-                        <label for="ctz-zapier-send-mail">
-                            <input type="checkbox" id="ctz-zapier-send-mail" name="ctz-zapier-send-mail" value="1" <?php checked( $send_mail, "1" ) ?>>
+                        <label for="ctz-webhook-send-mail">
+                            <input type="checkbox" id="ctz-webhook-send-mail" name="ctz-webhook-send-mail" value="1" <?php checked( $send_mail, "1" ) ?>>
                             <?php _e( 'Send CF7 mail as usually', CFTZ_TEXTDOMAIN ) ?>
                         </label>
                     </p>
@@ -106,7 +106,7 @@ if ( is_a( $contactform, 'WPCF7_ContactForm' ) ) {
 
 <fieldset>
     <legend>
-        <?php echo _x( 'You can add <a href="https://contactform7.com/special-mail-tags/" target="_blank">Special Mail Tags</a> to the data sent to webhook.', 'The URL shoul point to CF7 documentation (someday it can be translated).', CFTZ_TEXTDOMAIN ); ?>
+        <?php echo _x( 'You can add <a href="https://contactform7.com/special-mail-tags/" target="_blank">Special Mail Tags</a> to the data sent to webhook.', 'The URL should point to CF7 documentation (someday it can be translated).', CFTZ_TEXTDOMAIN ); ?>
     </legend>
 
     <div style="margin: 20px 0;">
@@ -135,13 +135,13 @@ if ( is_a( $contactform, 'WPCF7_ContactForm' ) ) {
 </fieldset>
 
 <h2>
-    <?php _e( 'Data sended to Webhook', CFTZ_TEXTDOMAIN ) ?>
+    <?php _e( 'Data sent to Webhook', CFTZ_TEXTDOMAIN ) ?>
 </h2>
 
 <p><?php _e( 'We will send your form data as below:', CFTZ_TEXTDOMAIN ) ?></p>
 
 <?php
-    $sended_data = array();
+    $sent_data = array();
 
     // Special Tags
     $special_tags = array();
@@ -151,18 +151,24 @@ if ( is_a( $contactform, 'WPCF7_ContactForm' ) ) {
     // Form Tags
     $form_tags = $contactform->scan_form_tags();
     foreach ( $form_tags as $tag ) {
+        $key = $tag->get_option('webhook');
+        if (! empty($key) && ! empty($key[0])) {
+            $tags[] = $key[0];
+            continue;
+        }
+
         $tags[] = $tag->name;
     }
 
     foreach ( $tags as $tag ) {
         if ( empty( $tag ) ) continue;
 
-        $sended_data[ $tag ] = '??????';
+        $sent_data[ $tag ] = '??????';
     }
 ?>
 
 <pre style="background: #FFF; border: 1px solid #CCC; padding: 10px; margin: 0;"><?php
-    echo json_encode( $sended_data, JSON_PRETTY_PRINT );
+    echo json_encode( $sent_data, JSON_PRETTY_PRINT );
 ?></pre>
 
 <p class="description"><?php

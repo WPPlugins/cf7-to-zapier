@@ -3,8 +3,9 @@ Contributors: mariovalney, vizir
 Donate link: https://github.com/Vizir/cf7-to-zapier
 Tags: cf7, contact form, zapier, integration, contact form 7, webhook, vizir, mariovalney
 Requires at least: 4.7
-Tested up to: 5.2.2
-Stable tag: 2.0.1
+Tested up to: 5.3.2
+Stable tag: trunk
+Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,7 +54,7 @@ We would be grateful for a [review here](https://wordpress.org/support/plugin/cf
 
 = Support =
 
-* Contact Form 7 - 5.1.1
+* Contact Form 7 - 5.1.6
 
 == Installation ==
 
@@ -106,6 +107,14 @@ We already show WordPress request errors. If you want to add theatment to webhoo
 
 If you send a form with file, we will copy this to a directory before CF7 remove it and send the link to Zapier.
 
+= How can I rename a field to webhook? =
+
+You can add a "webhook" option to your field on form edit tab.
+
+It's like the "class" option: `[text your-field class:form-control id:field-id webhook:webhook-key]`.
+
+This will create a text field with name "your-field", class "form-control", id "field-id" and will be sent to webhook with key "webhook-key".
+
 = Can I help you? =
 
 Yes! Visit [GitHub repository](https://github.com/Vizir/cf7-to-zapier).
@@ -119,6 +128,22 @@ Yes! Visit [GitHub repository](https://github.com/Vizir/cf7-to-zapier).
 
 == Changelog ==
 
+= 2.1.2 =
+
+* Fix checkboxes.
+
+= 2.1.1 =
+
+* Fix slashes on POST data.
+
+= 2.1.0 =
+
+* Support to rename fields.
+
+= 2.0.2 =
+
+* Plugin renamed.
+
 = 2.0.0 =
 
 * Support to submit files.
@@ -131,42 +156,42 @@ Yes! Visit [GitHub repository](https://github.com/Vizir/cf7-to-zapier).
 
 = 1.3.1 =
 
-* Remove PHP 7+ dependency
+* Remove PHP 7+ dependency.
 * It's sad... I know.
 
 = 1.3.0 =
 
-* Added support to [Special Mail Tags] (https://contactform7.com/special-mail-tags) on CF7
-* Tested against WP 5.0.2 and CF7 version 5.1
+* Added support to [Special Mail Tags] (https://contactform7.com/special-mail-tags) on CF7.
+* Tested against WP 5.0.2 and CF7 version 5.1.
 
 = 1.2.1 =
 
-* Tested against Contact Form 7 version 5.0
+* Tested against Contact Form 7 version 5.0.
 
 = 1.2 =
 
-* Added support to [PIPE](https://contactform7.com/selectable-recipient-with-pipes) on CF7
-* Tested against WP 4.9.2
+* Added support to [PIPE](https://contactform7.com/selectable-recipient-with-pipes) on CF7.
+* Tested against WP 4.9.2.
 
 = 1.1.1 =
 
-* Fixed problem with a function inside empty() prior PHP 5.5
+* Fixed problem with a function inside empty() prior PHP 5.5.
 
 = 1.1 =
 
-* Added the 'application/json' header by default to POST request
-* Added 'ctz_post_request_args' filter to POST request args
-* Tested against WP 4.9
+* Added the 'application/json' header by default to POST request.
+* Added 'ctz_post_request_args' filter to POST request args.
+* Tested against WP 4.9.
 
 = 1.0 =
 
 * It's alive!
-* Form configuration
-* Integration to Zapier webhook
-* Ignore or not CF7 mail sent
+* Form configuration.
+* Integration to Zapier webhook.
+* Ignore or not CF7 mail sent.
 
 == Upgrade Notice ==
 
-= 2.0.1 =
+= 2.1.2 =
 
-* Renamed
+Fix checkboxes.
