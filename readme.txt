@@ -3,7 +3,7 @@ Contributors: mariovalney, vizir
 Donate link: https://github.com/Vizir/cf7-to-zapier
 Tags: cf7, contact form, zapier, integration, contact form 7, webhook, vizir, mariovalney
 Requires at least: 4.7
-Tested up to: 5.3.2
+Tested up to: 5.5
 Stable tag: trunk
 Requires PHP: 7.0
 License: GPLv2 or later
@@ -54,7 +54,7 @@ We would be grateful for a [review here](https://wordpress.org/support/plugin/cf
 
 = Support =
 
-* Contact Form 7 - 5.1
+* Contact Form 7 - 5.2
 
 == Installation ==
 
@@ -134,6 +134,12 @@ Yes! Visit [GitHub repository](https://github.com/Vizir/cf7-to-zapier).
 
 == Changelog ==
 
+= 2.2.1 =
+
+* Support to CF7 5.2 changing free_text input name.
+
+Props to @brunojlt
+
 = 2.2.0 =
 
 * Support to free_text option on radio and checkboxes.
@@ -208,9 +214,11 @@ Props to @shoreline-chrism
 
 == Upgrade Notice ==
 
-= 2.2.0 =
+= 2.2.1 =
 
 Support to free_text option on radio and checkboxes.
 
 Now we will replace the value for last option with the "free_text" value.
 So we can support the radio "others" and still receive other selected options for checkboxes.
+
+On 2.2.1: support to CF7 5.2 changing free_text input name.
