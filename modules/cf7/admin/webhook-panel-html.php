@@ -39,6 +39,29 @@ if ( is_a( $contactform, 'WPCF7_ContactForm' ) ) {
 
 ?>
 
+<?php
+    /**
+     * Filter: ctz_remove_donation_alert
+     *
+     * You can remove it returning true:
+     * add_filter( 'ctz_remove_donation_alert', '__return_true' );
+     *
+     * @since 3.0.1
+     */
+    if ( ! apply_filters( 'ctz_remove_donation_alert', false ) ) :
+?>
+    <p style="background: #FF4A00; display: block; color: #FFFFFF; padding: 10px 15px; margin: 10px 0 20px;">
+        <strong style="margin-right: 5px;"><?php _e( 'Give your support!', CFTZ_TEXTDOMAIN ); ?></strong>
+        <?php
+            printf(
+                __( 'You can %s or %s.', CFTZ_TEXTDOMAIN ),
+                '<a href="https://www.paypal.com/donate?campaign_id=MCDWXL4JVE2UJ" target="_blank" style="color: #FFFFFF;">' . __( 'make a donation', CFTZ_TEXTDOMAIN ) . '</a>',
+                '<a href="https://wordpress.org/support/plugin/cf7-to-zapier/reviews/#new-post" target="_blank" style="color: #FFFFFF;">' . __( 'leave a review', CFTZ_TEXTDOMAIN ) . '</a>'
+            );
+        ?>
+    </p>
+<?php endif; ?>
+
 <h2>
     <?php _e( 'Webhook', CFTZ_TEXTDOMAIN ) ?>
 </h2>
@@ -191,8 +214,11 @@ if ( is_a( $contactform, 'WPCF7_ContactForm' ) ) {
     </legend>
 
     <div style="margin: 20px 0;">
-        <pre style="background: #FFF; border: 1px solid #CCC; padding: 10px; margin: 0;">To get utm_source: https://example.com/?utm_source=example
-Use this shortcode: [hidden utm_source default:get]</pre>
+        <pre style="background: #FFF; border: 1px solid #CCC; padding: 10px; margin: 0;"><?php
+            _e( 'To get utm_source: https://example.com/?utm_source=example', CFTZ_TEXTDOMAIN );
+            echo "\n";
+            _e( 'Use this shortcode: [hidden utm_source default:get]', CFTZ_TEXTDOMAIN );
+        ?></pre>
     </div>
 </fieldset>
 
@@ -236,5 +262,15 @@ Use this shortcode: [hidden utm_source default:get]</pre>
         <pre style="background: #FFF; border: 1px solid #CCC; padding: 10px; margin: 0;"><?php
             echo json_encode( $sent_data, JSON_PRETTY_PRINT );
         ?></pre>
+        <p class="description"><?php
+            _e( 'This is just a example of field names and will not reflect data or customizations.', CFTZ_TEXTDOMAIN );
+
+            echo '<br>';
+
+            printf(
+                __( 'You can change field name with webhook config: %s', CFTZ_TEXTDOMAIN ),
+                '<span style="font-family: monospace; font-size: 12px; font-weight: bold;">[email* your_email webhook:email]</span>'
+            );
+        ?></p>
     </div>
 </fieldset>
