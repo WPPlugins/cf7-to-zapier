@@ -5,17 +5,13 @@
  * @since             1.0.0
  *
  * Plugin Name:       CF7 to Webhook
- * Plugin URI:        https://cf7-to-webhook.valney.dev
- * Description:       Use Contact Form 7 as a trigger to any Webhook.
- * Version:           5.3.1
+ * Plugin URI:        https://github.com/mariovalney/cf7-to-zapier
+ * Description:       Use Contact Form 7 as a trigger to any webhook like Zapier!
+ * Version:           3.0.6
  * Author:            Mário Valney
  * Author URI:        http://mariovalney.com/me
  * Text Domain:       cf7-to-zapier
  * Domain Path:       /languages
- * License:           GPLv2 or later
- * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Requires at least: 5.0
- * Requires PHP:      7.4
  *
  */
 
@@ -59,7 +55,7 @@ if ( ! class_exists( 'Cf7_To_Zapier' ) ) {
          * @since    1.0.0
          */
         public function __construct() {
-            $this->include_file();
+            $this->include_functions_file();
             $this->define_hooks();
             $this->add_modules();
         }
@@ -70,17 +66,7 @@ if ( ! class_exists( 'Cf7_To_Zapier' ) ) {
          * @since    1.0.0
          */
         public function on_activation() {
-            // The plugin registers no rewrite rules yet. Flush again only after adding some.
-            // flush_rewrite_rules();
-        }
-
-        /**
-         * Define things to run when deactivate plugin
-         *
-         * @since    5.3.0
-         */
-        public function on_deactivation() {
-            wp_clear_scheduled_hook( CFTZ_Module_CF7::CRON_DELETE_UPLOADS );
+            flush_rewrite_rules();
         }
 
         /**
@@ -95,9 +81,6 @@ if ( ! class_exists( 'Cf7_To_Zapier' ) ) {
 
             // Activation Hook
             register_activation_hook( __FILE__, array( $this, 'on_activation' ) );
-
-            // Deactivation Hook
-            register_deactivation_hook( __FILE__, array( $this, 'on_deactivation' ) );
         }
 
         /**
@@ -122,11 +105,8 @@ if ( ! class_exists( 'Cf7_To_Zapier' ) ) {
          * @since    1.0.0
          * @access   private
          */
-        private function include_file() {
+        private function include_functions_file() {
             require_once plugin_dir_path( __FILE__ ) . 'includes/functions-debug.php';
-
-            require_once plugin_dir_path( __FILE__ ) . 'includes/functions-admin.php';
-            require_once plugin_dir_path( __FILE__ ) . 'includes/class-exception.php';
         }
 
         /**
@@ -197,7 +177,7 @@ if ( ! class_exists( 'Cf7_To_Zapier' ) ) {
          */
         public function run() {
             // Definitions to plugin
-            define( 'CFTZ_VERSION', '5.3.1' );
+            define( 'CFTZ_VERSION', '3.0.6' );
             define( 'CFTZ_PLUGIN_FILE', __FILE__ );
             define( 'CFTZ_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
             define( 'CFTZ_PLUGIN_PATH', WP_PLUGIN_DIR . '/' . dirname( CFTZ_PLUGIN_BASENAME ) );
