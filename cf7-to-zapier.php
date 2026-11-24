@@ -7,11 +7,15 @@
  * Plugin Name:       CF7 to Webhook
  * Plugin URI:        https://cf7-to-webhook.valney.dev
  * Description:       Use Contact Form 7 as a trigger to any Webhook.
- * Version:           5.1.1
+ * Version:           5.2.0
  * Author:            Mário Valney
  * Author URI:        http://mariovalney.com/me
  * Text Domain:       cf7-to-zapier
  * Domain Path:       /languages
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Requires at least: 4.7
+ * Requires PHP:      7.4
  *
  */
 
@@ -66,7 +70,8 @@ if ( ! class_exists( 'Cf7_To_Zapier' ) ) {
          * @since    1.0.0
          */
         public function on_activation() {
-            flush_rewrite_rules();
+            // The plugin registers no rewrite rules yet. Flush again only after adding some.
+            // flush_rewrite_rules();
         }
 
         /**
@@ -180,7 +185,7 @@ if ( ! class_exists( 'Cf7_To_Zapier' ) ) {
          */
         public function run() {
             // Definitions to plugin
-            define( 'CFTZ_VERSION', '5.1.1' );
+            define( 'CFTZ_VERSION', '5.2.0' );
             define( 'CFTZ_PLUGIN_FILE', __FILE__ );
             define( 'CFTZ_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
             define( 'CFTZ_PLUGIN_PATH', WP_PLUGIN_DIR . '/' . dirname( CFTZ_PLUGIN_BASENAME ) );
